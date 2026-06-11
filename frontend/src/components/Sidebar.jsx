@@ -1,44 +1,102 @@
 import { Link } from "react-router-dom";
 
-function Sidebar()
-{
-return(
+import {
+ FaHome,
+ FaProjectDiagram,
+ FaTasks,
+ FaBoxes,
+ FaFileUpload,
+ FaCheckCircle,
+ FaChartBar
+} from "react-icons/fa";
 
-<div className="w-64 h-screen bg-gray-900 text-white fixed">
+function Sidebar() {
+  return (
+    <div className="w-64 bg-slate-900 text-white h-screen fixed">
 
-<div className="p-6 text-2xl font-bold border-b">
+      <div className="p-6 border-b border-slate-700">
 
-BuildSmart
+        <h1 className="text-2xl font-bold">
+          BuildSmart
+        </h1>
 
-</div>
+      </div>
 
-<ul className="mt-5">
+      <ul className="mt-6">
 
-<li className="p-4 hover:bg-gray-700">
-<Link to="/">Dashboard</Link>
-</li>
+        <li>
+          <Link
+            to="/"
+            className="flex items-center gap-3 p-4 hover:bg-slate-800"
+          >
+            <FaHome />
+            Dashboard
+          </Link>
+        </li>
 
-<li className="p-4 hover:bg-gray-700">
-<Link to="/projects">Projects</Link>
-</li>
+        <li>
+          <Link
+            to="/projects"
+            className="flex items-center gap-3 p-4 hover:bg-slate-800"
+          >
+            <FaProjectDiagram />
+            Projects
+          </Link>
+        </li>
 
-<li className="p-4 hover:bg-gray-700">
-<Link to="/tasks">Tasks</Link>
-</li>
+        <li>
+          <Link
+            to="/tasks"
+            className="flex items-center gap-3 p-4 hover:bg-slate-800"
+          >
+            <FaTasks />
+            Tasks
+          </Link>
+        </li>
 
-<li className="p-4 hover:bg-gray-700">
-<Link to="/reports">Reports</Link>
-</li>
+        <li>
+          <Link
+            to="/materials"
+            className="flex items-center gap-3 p-4 hover:bg-slate-800"
+          >
+            <FaBoxes />
+            Materials
+          </Link>
+        </li>
 
-<li className="p-4 hover:bg-gray-700">
-<Link to="/analytics">Analytics</Link>
-</li>
+        <li>
+          <Link
+            to="/documents"
+            className="flex items-center gap-3 p-4 hover:bg-slate-800"
+          >
+            <FaFileUpload />
+            Documents
+          </Link>
+        </li>
 
-</ul>
+        <li>
+          <Link
+            to="/approvals"
+            className="flex items-center gap-3 p-4 hover:bg-slate-800"
+          >
+            <FaCheckCircle />
+            Approvals
+          </Link>
+        </li>
 
-</div>
+        <li>
+          <Link
+            to="/analytics"
+            className="flex items-center gap-3 p-4 hover:bg-slate-800"
+          >
+            <FaChartBar />
+            Analytics
+          </Link>
+        </li>
 
-)
+      </ul>
+    </div>
+  );
 }
 
 export default Sidebar;

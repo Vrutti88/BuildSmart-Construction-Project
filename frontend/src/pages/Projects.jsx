@@ -1,67 +1,182 @@
+import { useEffect, useState } from "react";
 import Sidebar from "../components/Sidebar";
 import Navbar from "../components/Navbar";
+import api from "../services/api";
 
-function Projects()
-{
-return(
+function Projects() {
 
-<div className="flex">
+  const [projects,setProjects] = useState([]);
 
-<Sidebar/>
+  const [form,setForm] = useState({
+    project_name:"",
+    location:"",
+    budget:""
+  });
 
-<div className="ml-64 w-full">
+  const getProjects = async()=>{
 
-<Navbar/>
+    try{
 
-<div className="p-8">
+      const res = await api.get("/projects");
 
-<h2 className="text-3xl font-bold mb-5">
-Projects
-</h2>
+      setProjects(res.data);
 
-<table className="w-full bg-white shadow">
+    }
+    catch(error){
 
-<thead>
+      console.log(error);
 
-<tr className="bg-gray-200">
+    }
 
-<th className="p-3">Project</th>
-<th>Status</th>
-<th>Budget</th>
+  };
 
-</tr>
+  useEffect(()=>{
+    getProjects();
+  },[]);
 
-</thead>
+  const handleSubmit = async(e)=>{
 
-<tbody>
+    e.preventDefault();
 
-<tr>
+    try{
 
-<td className="p-3">
-Metro Construction
-</td>
+      await api.post(
+        "/projects",
+        form
+      );
 
-<td>
-Active
-</td>
+      setForm({
+        project_name:"",
+        location:"",
+        budget:""
+      });
 
-<td>
-₹5 Cr
-</td>
+      getProjects();
 
-</tr>
+    }
+    catch(error){
 
-</tbody>
+      console.log(error);
 
-</table>
+    }
 
-</div>
+  };
 
-</div>
+  return(
 
-</div>
+    <div className="flex">
 
-)
+      <Sidebar />
+
+      <div className="ml-64 w-full">
+
+        <Navbar />
+
+        <div className="p-8">
+
+          <h2 className="text-3xl font-bold mb-5">
+            Projects
+          </h2>
+
+          <div className="bg-white p-5 rounded shadow mb-6">
+
+            <form
+              onSubmit={handleSubmit}
+              className="grid grid-cols-3 gap-4"
+            >
+
+              <input
+                className="border p-3 rounded"
+                placeholder="Project Name"
+                value={form.project_name}
+                onChange={(e)=>
+                  setForm({
+                    ...form,
+                    project_name:e.target.value
+                  })
+                }
+              />
+
+              <input
+                className="border p-3 rounded"
+                placeholder="Location"
+                value={form.location}
+                onChange={(e)=>
+                  setForm({
+                    ...form,
+                    location:e.target.value
+                  })
+                }
+              />
+
+              <input
+                className="border p-3 rounded"
+                placeholder="Budget"
+                value={form.budget}
+                onChange={(e)=>
+                  setForm({
+                    ...form,
+                    budget:e.target.value
+                  })
+                }
+              />
+
+              <button
+                className="bg-blue-600 text-white p-3 rounded"
+              >
+                Add Project
+              </button>
+
+            </form>
+
+          </div>
+
+          <div className="bg-white rounded shadow">
+
+            <table>
+
+              <thead>
+
+                <tr>
+
+                  <th>Project</th>
+                  <th>Location</th>
+                  <th>Budget</th>
+
+                </tr>
+
+              </thead>
+
+              <tbody>
+
+                {projects.map((project)=>(
+                  <tr key={project.id}>
+
+                    <td>{project.project_name}</td>
+
+                    <td>{project.location}</td>
+
+                    <td>
+                      ₹{project.budget}
+                    </td>
+
+                  </tr>
+                ))}
+
+              </tbody>
+
+            </table>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  );
+
 }
 
 export default Projects;

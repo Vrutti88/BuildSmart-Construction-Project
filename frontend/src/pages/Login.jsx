@@ -1,72 +1,121 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import api from "../services/api";
 
-function Login()
-{
+function Login() {
 
-const[email,setEmail]=useState("");
-const[password,setPassword]=useState("");
+  const navigate = useNavigate();
 
-const login=()=>{
+  const [email,setEmail] = useState("");
+  const [password,setPassword] = useState("");
 
-console.log(email,password);
+  const handleLogin = async(e)=>{
 
-};
+    e.preventDefault();
 
-return(
+    try{
 
-<div className="h-screen flex justify-center items-center bg-gray-100">
+      const res = await api.post(
+        "/auth/login",
+        {
+          email,
+          password
+        }
+      );
 
-<div className="bg-white shadow-lg p-10 rounded w-96">
+      localStorage.setItem(
+        "token",
+        res.data.token
+      );
 
-<h1 className="text-3xl font-bold mb-6">
+      localStorage.setItem(
+        "user",
+        JSON.stringify(res.data.user)
+      );
 
-BuildSmart Login
+      navigate("/");
 
-</h1>
+    }
+    catch(error){
 
-<input
+      alert(
+        error.response?.data?.message ||
+        "Login Failed"
+      );
 
-className="w-full border p-3 mb-4"
+    }
 
-placeholder="Email"
+  };
 
-onChange={(e)=>
-setEmail(e.target.value)
-}
+  return(
 
-/>
+    <div className="min-h-screen bg-slate-100 flex justify-center items-center">
 
-<input
+      <div className="bg-white shadow-lg rounded-lg p-8 w-96">
 
-type="password"
+        <h1 className="text-3xl font-bold text-center mb-2">
 
-className="w-full border p-3 mb-4"
+          BuildSmart
 
-placeholder="Password"
+        </h1>
 
-onChange={(e)=>
-setPassword(e.target.value)
-}
+        <p className="text-center text-gray-500 mb-6">
 
-/>
+          Construction Project Cloud
 
-<button
+        </p>
 
-onClick={login}
+        <form onSubmit={handleLogin}>
 
-className="bg-blue-600 text-white p-3 w-full rounded"
+          <div className="mb-4">
 
->
+            <label className="block mb-2">
+              Email
+            </label>
 
-Login
+            <input
+              type="email"
+              className="w-full border p-3 rounded"
+              placeholder="Enter Email"
+              value={email}
+              onChange={(e)=>
+                setEmail(e.target.value)
+              }
+            />
 
-</button>
+          </div>
 
-</div>
+          <div className="mb-4">
 
-</div>
+            <label className="block mb-2">
+              Password
+            </label>
 
-)
+            <input
+              type="password"
+              className="w-full border p-3 rounded"
+              placeholder="Enter Password"
+              value={password}
+              onChange={(e)=>
+                setPassword(e.target.value)
+              }
+            />
+
+          </div>
+
+          <button
+            className="bg-blue-600 text-white w-full p-3 rounded hover:bg-blue-700"
+          >
+            Login
+          </button>
+
+        </form>
+
+      </div>
+
+    </div>
+
+  );
 
 }
 
