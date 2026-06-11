@@ -20,20 +20,6 @@ assigned_to VARCHAR(255),
 status VARCHAR(50)
 );
 
-CREATE TABLE materials(
-id INT PRIMARY KEY AUTO_INCREMENT,
-material_name VARCHAR(255),
-quantity INT,
-cost DECIMAL(10,2)
-);
-
-CREATE TABLE documents(
-id INT PRIMARY KEY AUTO_INCREMENT,
-file_name VARCHAR(255),
-uploaded_by INT,
-created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-);
-
 CREATE TABLE approvals(
 id INT PRIMARY KEY AUTO_INCREMENT,
 task_name VARCHAR(255),
@@ -52,4 +38,35 @@ CREATE TABLE reports(
 id INT PRIMARY KEY AUTO_INCREMENT,
 report_name VARCHAR(255),
 created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+
+INSERT INTO users
+(name,email,password,role)
+VALUES
+(
+'Admin',
+'admin@buildsmart.com',
+'$2b$10$3mmMaWkXL1fQNMdiuCnolendOaE1.bUsfJWHPExiu49V0W0gRlPPi',
+'ADMIN'
+);
+
+INSERT INTO users
+(name,email,password,role)
+VALUES
+(
+'Manager',
+'manager@buildsmart.com',
+'$2b$10$3mmMaWkXL1fQNMdiuCnolendOaE1.bUsfJWHPExiu49V0W0gRlPPi',
+'MANAGER'
+);
+
+INSERT INTO users
+(name,email,password,role)
+VALUES
+(
+'Engineer',
+'engineer@buildsmart.com',
+'$2b$10$3mmMaWkXL1fQNMdiuCnolendOaE1.bUsfJWHPExiu49V0W0gRlPPi',
+'ENGINEER'
 );

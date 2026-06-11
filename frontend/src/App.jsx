@@ -9,10 +9,10 @@ import Login from "./pages/Login";
 import Dashboard from "./pages/Dashboard";
 import Projects from "./pages/Projects";
 import Tasks from "./pages/Tasks";
-import Materials from "./pages/Materials.jsx";
-import Documents from "./pages/Documents";
 import Approvals from "./pages/Approvals";
 import Analytics from "./pages/Analytics";
+import Reports from "./pages/Reports";
+import Monitoring from "./pages/Monitoring";
 
 function App() {
   return (
@@ -53,19 +53,19 @@ function App() {
         />
 
         <Route
-          path="/materials"
+          path="/reports"
           element={
             <ProtectedRoute>
-              <Materials />
+              <Reports />
             </ProtectedRoute>
           }
         />
 
         <Route
-          path="/documents"
+          path="/monitoring"
           element={
             <ProtectedRoute>
-              <Documents />
+              <Monitoring />
             </ProtectedRoute>
           }
         />

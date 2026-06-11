@@ -4,9 +4,9 @@ const cors = require("cors");
 const authRoutes = require("./routes/authRoutes");
 const projectRoutes = require("./routes/projectRoutes");
 const taskRoutes = require("./routes/taskRoutes");
-const materialRoutes = require("./routes/materialRoutes");
-const documentRoutes = require("./routes/documentRoutes");
 const approvalRoutes = require("./routes/approvalRoutes");
+const reportRoutes = require("./routes/reportRoutes");
+const monitoringRoutes = require("./routes/monitoringRoutes");
 
 const app = express();
 
@@ -17,21 +17,58 @@ app.use(express.json());
 app.get("/", (req, res) => {
 
   res.json({
-    message: "BuildSmart Backend Running"
+    project: "BuildSmart Construction Project Cloud",
+    status: "Running"
   });
 
 });
 
+/*
+==================================
+AUTHENTICATION
+==================================
+*/
+
 app.use("/api/auth", authRoutes);
+
+/*
+==================================
+PROJECT MANAGEMENT
+==================================
+*/
 
 app.use("/api/projects", projectRoutes);
 
+/*
+==================================
+TASK MANAGEMENT
+==================================
+*/
+
 app.use("/api/tasks", taskRoutes);
 
-app.use("/api/materials", materialRoutes);
-
-app.use("/api/documents", documentRoutes);
+/*
+==================================
+APPROVAL WORKFLOW
+==================================
+*/
 
 app.use("/api/approvals", approvalRoutes);
+
+/*
+==================================
+EXECUTIVE REPORTING
+==================================
+*/
+
+app.use("/api/reports", reportRoutes);
+
+/*
+==================================
+MONITORING DASHBOARD
+==================================
+*/
+
+app.use("/api/monitoring", monitoringRoutes);
 
 module.exports = app;
